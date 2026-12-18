@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Asistencia · Copa Nadando en Altura · Jornada 2</title>
+<meta name="claude:search" content="Control de asistencia para el rol de pruebas de natación infantil, Jornada 2, Copa Nadando en Altura AMNE-ALT 2026. Eventos, series y nadadores con casillas presente o no se presentó, guardado automático en el navegador e informe de ausentes por club.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#eef3f7;--card:#fff;--tx:#12263a;--mut:#5d7186;--line:#d5e0ea;--pri:#0b6fa4;--priTx:#fff;--ok:#16a34a;--okBg:#dcfce7;--no:#dc2626;--noBg:#fee2e2;--pe:#e9eff5}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1822;--card:#14283a;--tx:#e6eef6;--mut:#93a8bc;--line:#26425a;--pri:#38a8e0;--priTx:#05202f;--ok:#4ade80;--okBg:#12402a;--no:#f87171;--noBg:#4a1c1f;--pe:#1b3347}}
+:root[data-theme="dark"]{--bg:#0c1822;--card:#14283a;--tx:#e6eef6;--mut:#93a8bc;--line:#26425a;--pri:#38a8e0;--priTx:#05202f;--ok:#4ade80;--okBg:#12402a;--no:#f87171;--noBg:#4a1c1f;--pe:#1b3347}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:2px solid var(--pri);padding:10px 12px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:10}
+h1{font-size:16px;margin:0 0 6px}
+.st{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.pill{padding:3px 10px;border-radius:99px;font-weight:600;font-size:13px}
+.p-ok{background:var(--okBg);color:var(--ok)}.p-no{background:var(--noBg);color:var(--no)}.p-pe{background:var(--pe);color:var(--mut)}
+.bar{height:6px;border-radius:3px;background:var(--pe);overflow:hidden;display:flex;margin-bottom:8px}
+.bar i{display:block;height:100%}
+.tabs{display:flex;gap:6px;margin-bottom:8px}
+button,select,input,textarea{font:inherit;color:var(--tx)}
+.tab{flex:1;padding:8px;border:1px solid var(--line);background:var(--card);border-radius:8px;font-weight:600;cursor:pointer}
+.tab.on{background:var(--pri);color:var(--priTx);border-color:var(--pri)}
+.flt{display:flex;gap:6px;flex-wrap:wrap}
+.flt input,.flt select{flex:1 1 120px;min-width:0;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+main{max-width:760px;margin:0 auto;padding:10px 10px 60px}
+details.ev{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:8px;overflow:hidden}
+details.ev>summary{padding:10px 12px;cursor:pointer;display:flex;gap:8px;align-items:center;flex-wrap:wrap;list-style:none;border-left:6px solid var(--pri)}
+details.ev>summary::-webkit-details-marker{display:none}
+.en{background:var(--pri);color:var(--priTx);font-weight:700;border-radius:6px;padding:2px 8px}
+.et{flex:1;min-width:150px;font-weight:600}.et small{display:block;color:var(--mut);font-weight:400}
+.sh{display:flex;justify-content:space-between;align-items:center;background:var(--pe);padding:6px 12px;font-weight:600;font-size:13px;gap:8px}
+.sh button{border:1px solid var(--ok);background:transparent;color:var(--ok);border-radius:6px;padding:3px 8px;cursor:pointer;font-size:12px;font-weight:600}
+.r{display:flex;align-items:center;gap:8px;padding:7px 12px;border-top:1px solid var(--line);border-left:6px solid transparent}
+.r.v1{background:var(--okBg);border-left-color:var(--ok)}.r.v2{background:var(--noBg);border-left-color:var(--no)}
+.l{width:22px;height:22px;border-radius:50%;background:var(--pe);color:var(--mut);display:grid;place-items:center;font-size:12px;font-weight:700;flex:none}
+.nm{flex:1;min-width:0;font-weight:500}.nm small{display:block;color:var(--mut);font-weight:400;font-size:12px}
+.sob .l{background:#7c3aed;color:#fff}.sob .nm{color:#7c3aed;font-weight:700}.sob .nm small.sbt{display:inline-block;background:#7c3aed;color:#fff;padding:1px 9px;border-radius:99px;font-weight:600}
+.lg{display:inline-block;background:#7c3aed;color:#fff;padding:1px 9px;border-radius:99px;font-weight:600}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .sob .nm{color:#c4a5ff}}
+.b{width:44px;height:40px;border-radius:8px;border:2px solid var(--line);background:var(--card);font-size:18px;font-weight:700;cursor:pointer;flex:none}
+.b.y{color:var(--ok)}.b.n{color:var(--no)}
+.v1 .b.y{background:var(--ok);border-color:var(--ok);color:#fff}.v2 .b.n{background:var(--no);border-color:var(--no);color:#fff}
+.hint{color:var(--mut);font-size:13px;margin:0 2px 10px}
+.empty{text-align:center;color:var(--mut);padding:30px}
+#inf{display:none}
+.tm{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:8px;padding:8px 12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tm b{flex:1;min-width:120px}
+textarea{width:100%;height:240px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--card);font:12px/1.4 ui-monospace,Consolas,monospace}
+.act{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.act button{padding:9px 12px;border-radius:8px;border:1px solid var(--pri);background:var(--pri);color:var(--priTx);font-weight:600;cursor:pointer}
+.act button.g{background:transparent;color:var(--pri)}.act button.d{background:transparent;color:var(--no);border-color:var(--no)}
+#msg{color:var(--ok);font-weight:600;min-height:20px}
+@media print{header,.act,.tabs,#msg,#lista{display:none!important}#inf{display:block!important}textarea{height:auto;border:0}}
+</style>
+</head>
+<body>
+<header>
+<h1>Copa Nadando en Altura 2026 · Infantil, Jornada 2</h1>
+<div class="st" id="st"></div>
+<div class="bar" id="bar"></div>
+<div class="tabs"><button class="tab on" id="t1">Control de asistencia</button><button class="tab" id="t2">Informe para el jefe</button></div>
+<div class="flt" id="flt">
+<input id="q" type="search" placeholder="Buscar nadador">
+<select id="fe"></select>
+<select id="ft"><option value="">Todos los clubes</option></select>
+<select id="fs"><option value="">Todos</option><option value="0">Sin marcar</option><option value="1">Presentes</option><option value="2">No se presentaron</option></select>
+</div>
+</header>
+<main>
+<div id="lista"><p class="hint">Toca ✓ si el nadador se presentó o ✗ si no. Vuelve a tocar para desmarcar. Todo se guarda solo en este navegador. Los nadadores de <span class="lg">Sobrinos Cast LP</span> aparecen en morado.</p><div id="evs"></div></div>
+<div id="inf">
+<div id="tm"></div>
+<p class="hint">Ausentes por club. Copia el texto y envíalo, o usa Exportar → PDF de la página.</p>
+<textarea id="ta" readonly></textarea>
+<div class="act"><button id="cp">Copiar informe</button><button id="cj" class="g">Copiar respaldo (JSON)</button><button id="ij" class="g">Restaurar desde JSON pegado</button><button id="cl" class="d">Borrar todas las marcas</button></div>
+<div id="msg"></div>
+</div>
+</main>
+<script>
+const RAW=`
+#40|Niñas 11 años|100m Libre
+@|03:00
+2|Villegas, Aisha|a|
+3|Brito, Esmeralda|b|
+4|Osuna, Amaya Renata|c|
+@|03:03
+2|Gutierrez, Sarahy Bianca|d|
+3|Choque, Sharel Diana|e|
+4|Pinaya, Lucero Paola|f|
+5|Chambi, Deyanira Esmeralda|e|
+@|03:05
+1|Zenteno, Dafne Mery|g|
+2|Loza, Flor Isabella|c|
+3|Villarroel, Jinebra Stheysi|o|
+4|Duvraska, Artemis Keyla|d|
+5|Condori, Ariana Shanel|h|
+@|03:07
+1|Salas, Mia Isabella|c|
+2|Bustamante, Aseth Geraldine|h|2:16.66
+3|Molina, Yolanda Valentina|a|1:24.78
+4|Vargas, Eunice Citlali|i|1:31.27
+5|Paca, Jhobeth Irais|j|2:53.94
+#41|Niños 11 años|100m Libre
+@|03:10
+2|Canaviri, Andre Salvador|k|
+3|Suarez, Carlos|j|
+4|Yampa, Derek Alexander|h|
+5|Vino, Cristian|g|
+@|03:12
+1|Aspi, Daner Matias|h|
+2|Diaz, Jhosua Adriel|g|
+3|Silva, Julen Thiago|h|
+4|Carrion, Francisco|a|
+5|Calle, Gael|e|
+@|03:15
+1|Argandoña, Aaron Nathaniel|j|2:00.17
+2|Porcel, Eidan Lionan|e|1:45.55
+3|Huanaco, Michael Albio|e|1:33.87
+4|Aguirre, Axel Adalid|f|1:34.16
+5|Cervero, Gabriel|a|1:53.41
+#42|Niñas 10 años|100m Libre
+@|03:17
+2|Calle, Luz Alejandra|c|
+3|Calderon, Bonnie Pamela|c|
+4|Alba, Brenda|b|
+5|Ajllahuanca, Anahi|f|
+@|03:19
+1|Pinto, Mayrin Itzamara|g|
+2|Massi, Yan Min Eunice|h|
+3|Mamani, Aliz Lian|c|
+4|Quisbert, Luciana|l|
+5|Ramirez, Amber Sarahi|e|
+#43|Niños 10 años|100m Libre
+@|03:22
+2|Huanca, Felipe Agustin|c|
+3|Paredes, Jose|e|
+4|Morales, Nathan Dominic|c|
+@|03:24
+1|Patzi, Dylan Fabricio|c|
+2|Pary, Roger Leonardo|b|
+3|Cayllagua, Ian Andres|b|
+4|Pary, Leandro Ronald|b|
+5|Loyza, Anthony|b|
+@|03:26
+1|MACHICADO, Edward|d|
+2|Panca, Axel Logan|f|
+3|MACEDA, Dylan|j|
+4|Siñani, Santiago|g|
+5|Ariñez, Dominik|f|
+#44|Niñas 9 años|25m Libre
+@|03:29
+2|Abasto, Andrea Rebeca|n|
+3|Brito, Nuria Ruby|b|
+4|Aramayo, Zamira Heisel|f|
+@|03:30
+2|Colque, Daniela Nicole|h|
+3|Uria, Luz|e|
+4|Arevalo Acha, Isabella|j|
+@|03:31
+1|Veizaga, Arlet|o|
+2|Gutierrez, Nicole Marian|d|
+3|Camo, Renata Nathaly|d|
+4|Romero, Monzerrat|b|
+5|Paca, Mary Luz|j|
+@|03:31
+1|Veizaga, Areli|o|
+2|Pinto, Selena Edith|d|
+3|Mayta, Megan|h|1:00.20
+4|Copana, Renata Luciana|j|
+5|Escarza, Jazmin Ines|d|
+@|03:33
+1|Aparicio, Ariana Mabel|h|53.41
+2|Villegas, Amy Victoria|m|26.41
+3|Gomez, Danibel Dora|i|23.35
+4|Altuzarra, Cielo|l|26.38
+5|Roque, Alejandra Vianka|h|43.98
+#45|Niños 9 años|25m Libre
+@|03:34
+1|Gonzales, Liam Abel|b|
+2|Claros, Matias|j|
+3|Gutierrez, Santiago|c|
+4|Aguilar, Matias Adrian|c|
+5|Lobos, Paolo Vladimir|c|
+@|03:35
+1|Martinez, Fabricio|k|
+2|Velarde, Matias|k|
+3|Quisbert, Gabriel|l|
+4|Canaviri, Alex Renato|k|
+5|Butron, Adrian|b|
+@|03:36
+1|Villafuerte, Ismael Said|m|
+2|Ramos, Fabian Valentino|a|
+3|Mendoza, Henry Hugo|g|56.60
+4|Cavero, Adriano Mateo|m|
+5|Alanoca, Thiago Yair|f|
+#46|Niñas 8 años|25m Libre
+@|03:38
+1|Gutierrez, Shaynet Mayumi|d|
+2|Alave, Celeste|e|
+3|Ticona, Camila Nicole|c|
+4|Massi, Yorit Zirel|h|
+5|Aliaga, Maidee Angela|i|
+@|03:39
+1|Tapia, Luciana Isabella|a|
+2|Luna, Ariana Isabela|k|
+3|Ventura, Arlet|h|
+4|Xavier, Isabel Abigail|d|
+5|Carrillo, Natasha|l|
+@|03:40
+1|Tancara, Sofia Mishel|c|
+2|Quispe, Luciana Valentina|j|32.19
+3|Almaraz, Valentina|m|23.53
+4|Espinoza, Odeth|i|30.80
+5|Villegas, Danira|a|
+#47|Niños 8 años|25m Libre
+@|03:41
+2|Ramirez, Marco Sebastian|c|
+3|Jauregui, Mario Ezequiel|c|
+4|Mamani, Eduardo|j|
+@|03:42
+1|Rodriguez, Angel Thiago|c|
+2|Quispe, Gareth Brian|e|
+3|Arguedas, Noah|j|
+4|Pari, Yordan|b|
+5|Chura, Gerardo Ignacio|k|
+@|03:43
+1|Paca, Neytan Americo|j|48.36
+2|Valencia, Hans Zaid|c|32.40
+3|Barrientos, Liam Giovany|c|27.75
+4|Catacora, Yezid|j|30.74
+5|Valdivia, Adrian|m|44.40
+#48|Niñas 7 años|25m Libre
+@|03:44
+2|Pinto, Amira Amaya|d|
+3|Suarez, Valeria|k|
+4|Cruz, Alexa Oriana|k|
+@|03:45
+2|Cano, Nahomi Yareli|d|
+3|Condori, Eliana Ysabel|h|
+4|Varon, Marioly Massiel|d|
+@|03:46
+1|Ponce, Emilia|a|
+2|Arevalo, Valentina|j|
+3|Maldonado, Mia|m|
+4|Bernal, Ana Rafaela|c|
+5|Sola, Izabella Alexandra|m|
+@|03:47
+1|Tito, Mary Elba|c|
+2|Mamani, Irene|j|
+3|Ingala, Gannela Alibeth|d|55.47
+4|Charaña, Ashly Isabella|h|
+5|Garcia, Danik Nain|c|
+#49|Niños 7 años|25m Libre
+@|03:48
+2|Poma, Thiago Daniel|c|
+3|Romero, Carlos Ezequiel|c|
+4|Flores, Lucas Uriel|b|
+@|03:49
+2|Gonzales, Carlos Jose|a|
+3|Antezana, Franco|a|
+4|Calderon, Russel|c|
+@|03:50
+1|Flores, Rafael|a|
+2|Alarcon, Adiel|j|
+3|Pari, Michael|b|
+4|Ibañez, Thiago Samuel|a|
+5|Mayta, Yan Ezequiel|h|
+#50|Niñas 11 años|50m Libre
+@|03:51
+2|Aguilar, Alexza Litcie|h|
+3|Osuna, Amaya Renata|c|
+4|Duvraska, Artemis Keyla|d|
+@|03:52
+2|Chambi, Deyanira Esmeralda|e|
+3|Villegas, Aisha|a|
+4|Villarroel, Jinebra Stheysi|o|
+5|Gutierrez, Sarahy Bianca|d|
+@|03:54
+1|Condori, Ariana Shanel|h|
+2|Zenteno, Dafne Mery|g|
+3|Pinaya, Lucero Paola|f|
+4|Brito, Esmeralda|b|
+5|Choque, Sharel Diana|e|
+@|03:55
+1|Paca, Jhobeth Irais|j|1:23.78
+2|Vargas, Eunice Citlali|i|52.84
+3|Molina, Yolanda Valentina|a|37.74
+4|Oruño, Ariana|f|43.19
+5|Bustamante, Aseth Geraldine|h|58.35
+#51|Niños 11 años|50m Libre
+@|03:57
+2|Suarez, Carlos|j|
+3|Vino, Cristian|g|
+4|Aspi, Daner Matias|h|
+5|Yampa, Derek Alexander|h|
+@|03:59
+1|Calle, Gael|e|
+2|Silva, Julen Thiago|h|
+3|Diaz, Jhosua Adriel|g|
+4|Carrion, Francisco|a|
+5|Canaviri, Andre Salvador|k|
+@|04:00
+1|Argandoña, Aaron Nathaniel|j|54.00
+2|Cervero, Gabriel|a|46.40
+3|Chipana, Leandro Benyamin|f|41.23
+4|Aguirre, Axel Adalid|f|43.08
+5|Porcel, Eidan Lionan|e|48.37
+#52|Niñas 10 años|50m Libre
+@|04:01
+2|Quisbert, Luciana|l|
+3|Mamani, Aliz Lian|c|
+4|Pillco, Jade Brimar|h|
+@|04:03
+1|Calderon, Bonnie Pamela|c|
+2|Lopez, Alessandra Micaela|f|1:36.05
+3|Massi, Yan Min Eunice|h|1:14.70
+4|Ticona, Arleth Melisa|e|1:25.79
+5|Alba, Brenda|b|
+@|04:05
+1|Ajllahuanca, Anahi|f|57.63
+2|Pinto, Mayrin Itzamara|g|51.76
+3|Ramirez, Amber Sarahi|e|45.67
+4|Tapia, Alizon Claudia|f|47.79
+5|Quispe, Agustina Galilea|e|52.85
+#53|Niños 10 años|50m Libre
+@|04:06
+2|Morales, Nathan Dominic|c|
+3|MACHICADO, Edward|d|
+4|Pary, Roger Leonardo|b|
+@|04:08
+2|Paredes, Jose|e|
+3|Silva, Kelian Carlos|h|
+4|Villegas, Ernesto|l|
+@|04:09
+1|Patzi, Dylan Fabricio|c|
+2|Pary, Leandro Ronald|b|
+3|MACEDA, Dylan|j|
+4|Loyza, Anthony|b|
+5|Cayllagua, Ian Andres|b|
+@|04:10
+1|Oporto, Fabian|f|1:14.08
+2|Siñani, Santiago|g|1:02.36
+3|Miranda, Jafet Thiago|f|45.95
+4|Panca, Axel Logan|f|54.04
+5|Ariñez, Dominik|f|1:13.06
+#54|Niñas 11 años|100m Mariposa
+@|04:12
+2|Villarroel, Jinebra Stheysi|o|
+3|Gutierrez, Camila|g|
+4|Paca, Jhobeth Irais|j|
+@|04:14
+2|Loza, Flor Isabella|c|
+3|Molina, Yolanda Valentina|a|1:42.21
+4|Salas, Mia Isabella|c|1:49.68
+#55|Niños 11 años|100m Mariposa
+@|04:17
+3|Mayta, Angel|g|
+4|Rodriguez, Adrian Fernando|g|
+#56|Niñas 10 años|100m Mariposa
+@|04:19
+2|Tapia, Alizon Claudia|f|
+3|Pinto, Mayrin Itzamara|g|
+4|Calle, Luz Alejandra|c|
+5|Ticona, Arleth Melisa|e|
+#57|Niños 10 años|100m Mariposa
+@|04:21
+2|Huanca, Felipe Agustin|c|
+3|Pary, Leandro Ronald|b|
+4|Pary, Roger Leonardo|b|
+#58|Niñas 9 años|25m Mariposa
+@|04:24
+2|Abasto, Andrea Rebeca|n|
+3|Arevalo Acha, Isabella|j|
+4|Mayta, Megan|h|
+@|04:25
+1|Veizaga, Arlet|o|
+2|Colque, Daniela Nicole|h|
+3|Paca, Mary Luz|j|
+4|Escarza, Jazmin Ines|d|
+5|Copana, Renata Luciana|j|
+@|04:26
+1|Veizaga, Areli|o|
+2|Aramayo, Zamira Heisel|f|
+3|Brito, Nuria Ruby|b|
+4|Romero, Monzerrat|b|
+5|Uria, Luz|e|
+@|04:27
+1|Roque, Alejandra Vianka|h|1:01.57
+2|Villegas, Amy Victoria|m|42.00
+3|Gomez, Danibel Dora|i|28.04
+4|Altuzarra, Cielo|l|40.47
+5|Aparicio, Ariana Mabel|h|51.74
+#59|Niños 9 años|25m Mariposa
+@|04:28
+1|Ramos, Fabian Valentino|a|
+2|Velarde, Matias|k|
+3|Alanoca, Thiago Yair|f|
+4|Claros, Matias|j|
+5|Gutierrez, Santiago|c|
+@|04:29
+1|Lobos, Paolo Vladimir|c|
+2|Cavero, Adriano Mateo|m|
+3|Villafuerte, Ismael Said|m|
+4|Gonzales, Liam Abel|b|
+5|Butron, Adrian|b|
+@|04:30
+1|Aguilar, Matias Adrian|c|
+2|Canaviri, Alex Renato|k|
+3|Mendoza, Henry Hugo|g|1:00.21
+4|Quisbert, Gabriel|l|
+5|Martinez, Fabricio|k|
+#60|Niñas 8 años|25m Mariposa
+@|04:32
+2|Tancara, Sofia Mishel|c|
+3|Villegas, Danira|a|
+4|Luna, Ariana Isabela|k|
+@|04:33
+1|Alave, Celeste|e|
+2|Almaraz, Valentina|m|
+3|Ventura, Arlet|h|
+4|Carrillo, Natasha|l|
+5|Massi, Yorit Zirel|h|
+@|04:34
+1|Aliaga, Maidee Angela|i|
+2|Ticona, Camila Nicole|c|
+3|Espinoza, Odeth|i|42.76
+4|Quispe, Luciana Valentina|j|44.44
+5|Tapia, Luciana Isabella|a|
+#61|Niños 8 años|25m Mariposa
+@|04:35
+2|Arguedas, Noah|j|
+3|Pari, Yordan|b|
+4|Quispe, Gareth Brian|e|
+@|04:36
+2|Jauregui, Mario Ezequiel|c|
+3|Chura, Gerardo Ignacio|k|
+4|Rodriguez, Angel Thiago|c|
+@|04:37
+1|Mamani, Eduardo|j|
+2|Valencia, Hans Zaid|c|45.26
+3|Barrientos, Liam Giovany|c|37.09
+4|Catacora, Yezid|j|44.56
+5|Ramirez, Marco Sebastian|c|
+#62|Niñas 7 años|25m Mariposa
+@|04:38
+2|Cruz, Alexa Oriana|k|
+3|Bernal, Ana Rafaela|c|
+4|Arevalo, Valentina|j|
+5|Varon, Marioly Massiel|d|
+@|04:39
+1|Charaña, Ashly Isabella|h|
+2|Condori, Eliana Ysabel|h|
+3|Suarez, Valeria|k|
+4|Tito, Mary Elba|c|
+5|Garcia, Danik Nain|c|
+@|04:40
+1|Maldonado, Mia|m|
+2|Mamani, Irene|j|
+3|Ingala, Gannela Alibeth|d|1:27.23
+4|Ponce, Emilia|a|
+5|Sola, Izabella Alexandra|m|
+#63|Niños 7 años|25m Mariposa
+@|04:42
+1|Calderon, Russel|c|
+2|Poma, Thiago Daniel|c|
+3|Alarcon, Adiel|j|
+4|Pari, Michael|b|
+5|Flores, Lucas Uriel|b|
+@|04:43
+1|Antezana, Franco|a|
+2|Romero, Carlos Ezequiel|c|
+3|Ibañez, Thiago Samuel|a|
+4|Flores, Rafael|a|
+5|Gonzales, Carlos Jose|a|
+#64|Niñas 11 años|50m Mariposa
+@|04:44
+1|Condori, Ariana Shanel|h|
+2|Villarroel, Jinebra Stheysi|o|
+3|Osuna, Amaya Renata|c|
+4|Paca, Jhobeth Irais|j|
+5|Brito, Esmeralda|b|
+@|04:45
+1|Chambi, Deyanira Esmeralda|e|
+2|Loza, Flor Isabella|c|
+3|Aguilar, Alexza Litcie|h|
+4|Pinaya, Lucero Paola|f|
+5|Villegas, Aisha|a|
+@|04:47
+1|Gutierrez, Camila|g|1:11.85
+2|Bustamante, Aseth Geraldine|h|1:02.89
+3|Molina, Yolanda Valentina|a|46.82
+4|Oruño, Ariana|f|56.11
+5|Vargas, Eunice Citlali|i|1:09.12
+#65|Niños 11 años|50m Mariposa
+@|04:49
+2|Yampa, Derek Alexander|h|
+3|Aspi, Daner Matias|h|
+4|Silva, Julen Thiago|h|
+@|04:50
+1|Carrion, Francisco|a|
+2|Porcel, Eidan Lionan|e|
+3|Argandoña, Aaron Nathaniel|j|
+4|Diaz, Jhosua Adriel|g|
+5|Calle, Gael|e|
+@|04:51
+1|Huanaco, Michael Albio|e|
+2|Rodriguez, Adrian Fernando|g|1:00.66
+3|Chipana, Leandro Benyamin|f|48.83
+4|Cervero, Gabriel|a|55.89
+5|Mayta, Angel|g|1:39.05
+#66|Niñas 10 años|50m Mariposa
+@|04:53
+2|Quispe, Agustina Galilea|e|
+3|Quisbert, Luciana|l|
+4|Calderon, Bonnie Pamela|c|
+@|04:55
+1|Pillco, Jade Brimar|h|
+2|Mamani, Aliz Lian|c|
+3|Lopez, Alessandra Micaela|f|
+4|Ramirez, Amber Sarahi|e|
+5|Massi, Yan Min Eunice|h|
+#67|Niños 10 años|50m Mariposa
+@|04:56
+2|MACEDA, Dylan|j|
+3|Loyza, Anthony|b|
+4|Oporto, Fabian|f|
+5|Pary, Roger Leonardo|b|
+@|04:58
+1|Morales, Nathan Dominic|c|
+2|Pary, Leandro Ronald|b|
+3|Patzi, Dylan Fabricio|c|
+4|Silva, Kelian Carlos|h|
+5|Siñani, Santiago|g|
+@|04:59
+1|Ariñez, Dominik|f|
+2|Paredes, Jose|e|
+3|Miranda, Jafet Thiago|f|59.62
+4|MACHICADO, Edward|d|
+5|Cayllagua, Ian Andres|b|
+#68|Niñas 11 años|200m Combinado Ind.
+@|05:01
+2|Villegas, Aisha|a|
+3|Zenteno, Dafne Mery|g|
+4|Gutierrez, Camila|g|
+5|Brito, Esmeralda|b|
+@|05:05
+1|Villarroel, Jinebra Stheysi|o|
+2|Oruño, Ariana|f|4:11.65
+3|Molina, Yolanda Valentina|a|3:43.34
+4|Salas, Mia Isabella|c|4:00.52
+5|Vargas, Eunice Citlali|i|4:11.91
+#69|Niños 11 años|200m Combinado Ind.
+@|05:09
+2|Canaviri, Andre Salvador|k|
+3|Cervero, Gabriel|a|
+4|Aguirre, Axel Adalid|f|
+@|05:14
+2|Rodriguez, Adrian Fernando|g|
+3|Chipana, Leandro Benyamin|f|3:42.90
+4|Huanaco, Michael Albio|e|4:08.09
+5|Mayta, Angel|g|
+#70|Niñas 10 años|200m Combinado Ind.
+@|05:18
+2|Calle, Luz Alejandra|c|
+3|Lopez, Alessandra Micaela|f|
+4|Quispe, Agustina Galilea|e|
+@|05:23
+2|Quisbert, Luciana|l|
+3|Ajllahuanca, Anahi|f|
+4|Tapia, Alizon Claudia|f|
+5|Ticona, Arleth Melisa|e|
+#71|Niños 10 años|200m Combinado Ind.
+@|05:27
+2|Oporto, Fabian|f|
+3|Huanca, Felipe Agustin|c|
+4|Miranda, Jafet Thiago|f|
+@|05:32
+2|Pary, Leandro Ronald|b|
+3|Panca, Axel Logan|f|
+4|Pary, Roger Leonardo|b|
+#72|Niñas 9 años|100m Combinado Ind.
+@|05:36
+2|Arevalo Acha, Isabella|j|
+3|Romero, Monzerrat|b|
+4|Veizaga, Arlet|o|
+@|05:38
+1|Abasto, Andrea Rebeca|n|
+2|Uria, Luz|e|
+3|Aparicio, Ariana Mabel|h|
+4|Mayta, Megan|h|
+5|Villegas, Amy Victoria|m|
+@|05:41
+1|Roque, Alejandra Vianka|h|
+2|Copana, Renata Luciana|j|
+3|Altuzarra, Cielo|l|2:31.54
+4|Gomez, Danibel Dora|i|2:35.43
+5|Escarza, Jazmin Ines|d|
+#73|Niños 9 años|100m Combinado Ind.
+@|05:44
+1|Gutierrez, Santiago|c|
+2|Canaviri, Alex Renato|k|
+3|Lobos, Paolo Vladimir|c|
+4|Gonzales, Liam Abel|b|
+5|Mendoza, Henry Hugo|g|
+@|05:46
+1|Quisbert, Gabriel|l|
+2|Aguilar, Matias Adrian|c|
+3|Cavero, Adriano Mateo|m|
+4|Ramos, Fabian Valentino|a|
+5|Martinez, Fabricio|k|
+@|05:49
+1|Villafuerte, Ismael Said|m|
+2|Claros, Matias|j|
+3|Butron, Adrian|b|
+4|Alanoca, Thiago Yair|f|
+5|Velarde, Matias|k|
+#74|Niñas 8 años|100m Combinado Ind.
+@|05:51
+1|Tapia, Luciana Isabella|a|
+2|Villegas, Danira|a|
+3|Aliaga, Maidee Angela|i|
+4|Carrillo, Natasha|l|
+5|Almaraz, Valentina|m|
+@|05:54
+1|Tancara, Sofia Mishel|c|
+2|Ticona, Camila Nicole|c|
+3|Espinoza, Odeth|i|2:57.07
+4|Quispe, Luciana Valentina|j|3:24.75
+5|Luna, Ariana Isabela|k|
+#75|Niños 8 años|100m Combinado Ind.
+@|05:58
+2|Quispe, Gareth Brian|e|
+3|Rodriguez, Angel Thiago|c|
+4|Jauregui, Mario Ezequiel|c|
+@|06:00
+1|Ramirez, Marco Sebastian|c|
+2|Catacora, Yezid|j|3:22.26
+3|Barrientos, Liam Giovany|c|3:00.95
+4|Valencia, Hans Zaid|c|3:13.33
+5|Chura, Gerardo Ignacio|k|
+#76|Niñas 7 años|100m Combinado Ind.
+@|06:04
+2|Ponce, Emilia|a|
+3|Bernal, Ana Rafaela|c|
+4|Arevalo, Valentina|j|
+@|06:06
+2|Cruz, Alexa Oriana|k|
+3|Sola, Izabella Alexandra|m|
+4|Garcia, Danik Nain|c|
+@|06:09
+1|Varon, Marioly Massiel|d|
+2|Tito, Mary Elba|c|
+3|Mamani, Irene|j|
+4|Ingala, Gannela Alibeth|d|
+5|Suarez, Valeria|k|
+#77|Niños 7 años|100m Combinado Ind.
+@|06:12
+2|Romero, Carlos Ezequiel|c|
+3|Poma, Thiago Daniel|c|
+4|Alarcon, Adiel|j|
+@|06:14
+2|Calderon, Russel|c|
+3|Ibañez, Thiago Samuel|a|
+4|Gonzales, Carlos Jose|a|
+`;
+const T={a:"Coe LP",b:"LA Paz Lider LP",c:"Esmar LP",d:"Sobrinos Cast LP",e:"Argos LP",f:"L Castillo LP",g:"Hipocampus LP",h:"Rana Corocoro LP",i:"Pulpos LP",j:"Tiburones LP",k:"Anglo Oruro",l:"Catavi LP",m:"Pirañas Cbba",n:"Hipico LA Paz",o:"No Afiliado"};
+const EV=[];let ev,se;
+RAW.trim().split("\n").forEach(x=>{
+ if(x[0]=="#"){const[a,b,c]=x.slice(1).split("|");ev={n:+a,cat:b,pr:c,se:[]};EV.push(ev)}
+ else if(x[0]=="@"){se={t:x.split("|")[1]+" PM",sw:[]};ev.se.push(se)}
+ else{const[l,nm,tm,sd]=x.split("|");se.sw.push({l,nm,tm:T[tm],sd,k:ev.n+"|"+nm,si:ev.se.length})}
+});
+const K="cts_asistencia_amne_alt_2026_j2";
+let S={};try{S=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+const $=id=>document.getElementById(id);
+const OPEN=new Set();
+// filtros
+$("fe").innerHTML='<option value="">Todos los eventos</option>'+EV.map(e=>`<option value="${e.n}">#${e.n} ${e.cat} · ${e.pr}</option>`).join("");
+$("ft").innerHTML+=Object.values(T).sort().map(t=>`<option>${t}</option>`).join("");
+const all=[];EV.forEach(e=>e.se.forEach(s=>s.sw.forEach(w=>all.push({...w,e}))));
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+function cnt(arr){let a=0,b=0;arr.forEach(w=>{const v=S[w.k]||0;if(v==1)a++;else if(v==2)b++});return[a,b,arr.length-a-b]}
+function stats(){
+ const[a,b,c]=cnt(all),n=all.length;
+ $("st").innerHTML=`<span class="pill p-ok">✓ ${a} presentes</span><span class="pill p-no">✗ ${b} no se presentaron</span><span class="pill p-pe">${c} sin marcar</span><span class="pill p-pe">${n} inscripciones</span>`;
+ $("bar").innerHTML=`<i style="width:${a/n*100}%;background:var(--ok)"></i><i style="width:${b/n*100}%;background:var(--no)"></i>`;
+}
+function render(){
+ const q=norm($("q").value.trim()),fe=$("fe").value,ft=$("ft").value,fs=$("fs").value,act=q||fe||ft||fs!=="";
+ let h="";
+ EV.forEach(e=>{
+  if(fe&&+fe!==e.n)return;
+  let body="";
+  e.se.forEach((s,i)=>{
+   const ws=s.sw.filter(w=>(!q||norm(w.nm).includes(q))&&(!ft||w.tm===ft)&&(fs===""||(S[w.k]||0)==fs));
+   if(!ws.length)return;
+   const[a,b]=cnt(s.sw);
+   body+=`<div class="sh"><span>Serie ${i+1} de ${e.se.length} · ${s.t}</span><span>✓${a} ✗${b}</span><button data-all="${e.n}|${i}">Todos ✓</button></div>`;
+   ws.forEach(w=>{const v=S[w.k]||0;
+    body+=`<div class="r v${v}${w.tm==="Sobrinos Cast LP"?" sob":""}"><span class="l">${w.l}</span><div class="nm">${w.nm}<small${w.tm==="Sobrinos Cast LP"?' class="sbt"':""}>${w.tm}${w.sd?" · marca "+w.sd:""}</small></div><button class="b y" data-k="${w.k}" data-v="1" aria-label="Se presentó">✓</button><button class="b n" data-k="${w.k}" data-v="2" aria-label="No se presentó">✗</button></div>`});
+  });
+  if(!body)return;
+  const[a,b,c]=cnt(e.se.flatMap(s=>s.sw));
+  h+=`<details class="ev" data-n="${e.n}"${act||OPEN.has(e.n)?" open":""}><summary><span class="en">#${e.n}</span><span class="et">${e.cat}<small>${e.pr} · ${e.se.length} series · ${e.se[0].t}</small></span><span class="pill p-ok">${a}</span><span class="pill p-no">${b}</span><span class="pill p-pe">${c}</span></summary>${body}</details>`;
+ });
+ $("evs").innerHTML=h||'<div class="empty">No hay nadadores con ese filtro.</div>';
+ stats();
+}
+$("evs").addEventListener("click",ev=>{
+ const t=ev.target.closest("button");if(!t)return;
+ if(t.dataset.k){const k=t.dataset.k,v=+t.dataset.v;if(S[k]==v)delete S[k];else S[k]=v;save();render()}
+ else if(t.dataset.all){const[n,i]=t.dataset.all.split("|");EV.find(e=>e.n==n).se[i].sw.forEach(w=>{if(!S[w.k])S[w.k]=1});save();render()}
+});
+$("evs").addEventListener("toggle",ev=>{const d=ev.target;if(d.dataset&&d.dataset.n){d.open?OPEN.add(+d.dataset.n):OPEN.delete(+d.dataset.n)}},true);
+["q","fe","ft","fs"].forEach(id=>$(id).addEventListener("input",render));
+// informe
+function informe(){
+ const tm={};all.forEach(w=>{(tm[w.tm]=tm[w.tm]||[]).push(w)});
+ const[a,b,c]=cnt(all);
+ let t=`INFORME DE ASISTENCIA\nCopa Nadando en Altura AMNE-ALT 2026 · Infantil Jornada 2\nGenerado: ${new Date().toLocaleString("es-BO")}\n\nTOTAL: ${a} presentes · ${b} no se presentaron · ${c} sin marcar · ${all.length} inscripciones\n`;
+ let rows="";
+ Object.keys(tm).sort().forEach(k=>{
+  const[x,y,z]=cnt(tm[k]);
+  rows+=`<div class="tm"><b>${k}</b><span class="pill p-ok">✓ ${x}</span><span class="pill p-no">✗ ${y}</span><span class="pill p-pe">${z}</span></div>`;
+  const au=tm[k].filter(w=>S[w.k]==2);
+  t+=`\n== ${k} == (${x} presentes, ${y} ausentes, ${z} sin marcar)\n`;
+  if(!au.length)t+="  Sin ausentes registrados\n";
+  au.forEach(w=>t+=`  ✗ ${w.nm} — #${w.e.n} ${w.e.cat} ${w.e.pr} (serie ${w.si}, carril ${w.l})\n`);
+ });
+ $("tm").innerHTML=rows;$("ta").value=t;
+}
+function show(v){$("lista").style.display=v?"none":"block";$("inf").style.display=v?"block":"none";$("flt").style.display=v?"none":"flex";$("t1").classList.toggle("on",!v);$("t2").classList.toggle("on",v);if(v)informe();window.scrollTo(0,0)}
+$("t1").onclick=()=>show(false);$("t2").onclick=()=>show(true);
+function msg(m){$("msg").textContent=m;setTimeout(()=>{$("msg").textContent=""},3500)}
+function copy(txt,ok){
+ const f=()=>{const ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");msg(ok)}catch(e){msg("No se pudo copiar; selecciona el texto manualmente.")}ta.remove()};
+ try{navigator.clipboard.writeText(txt).then(()=>msg(ok),f)}catch(e){f()}
+}
+$("cp").onclick=()=>copy($("ta").value,"Informe copiado.");
+$("cj").onclick=()=>{const j=JSON.stringify(S);$("ta").value=j;copy(j,"Respaldo copiado. Guárdalo en un lugar seguro.")};
+$("ij").onclick=()=>{
+ try{const o=JSON.parse($("ta").value);if(typeof o!=="object"||Array.isArray(o))throw 0;S=o;save();informe();render();msg("Respaldo restaurado.")}
+ catch(e){msg("Pega primero el JSON del respaldo en el cuadro de texto.")}
+};
+let armed=0;
+$("cl").onclick=()=>{
+ if(!armed){armed=1;$("cl").textContent="Toca otra vez para confirmar";setTimeout(()=>{armed=0;$("cl").textContent="Borrar todas las marcas"},4000);return}
+ S={};save();armed=0;$("cl").textContent="Borrar todas las marcas";informe();render();msg("Marcas borradas.")
+};
+render();
+</script>
+</body>
+</html>
